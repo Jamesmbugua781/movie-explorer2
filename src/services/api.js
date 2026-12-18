@@ -18,3 +18,6 @@ export const getTopRated = () => fetchFromTMDB('/movie/top_rated');
 export const getUpcoming = () => fetchFromTMDB('/movie/upcoming');
 export const searchMovies = (query) => fetchFromTMDB('/search/movie', `&query=${encodeURIComponent(query)}`);
 export const getMovieDetails = (id) => fetchFromTMDB(`/movie/${id}`, '&append_to_response=videos,credits,similar');
+
+export const findYouTubeTrailer = (movie) =>
+  movie?.videos?.results?.find((video) => video.type === 'Trailer' && video.site === 'YouTube');

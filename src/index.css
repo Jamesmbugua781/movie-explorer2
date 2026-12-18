@@ -215,6 +215,16 @@ h1, h2, h3, h4 {
   opacity: 1;
 }
 
+.movie-card:focus-within .movie-overlay {
+  opacity: 1;
+}
+
+@media (hover: none) {
+  .movie-overlay {
+    opacity: 1;
+  }
+}
+
 .action-btn {
   width: 36px;
   height: 36px;

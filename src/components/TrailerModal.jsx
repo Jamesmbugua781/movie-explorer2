@@ -1,4 +1,5 @@
 import { useEffect } from 'react';
+import { createPortal } from 'react-dom';
 import { X } from 'lucide-react';
 
 const TrailerModal = ({ trailerKey, onClose }) => {
@@ -23,7 +24,7 @@ const TrailerModal = ({ trailerKey, onClose }) => {
 
   if (!trailerKey) return null;
 
-  return (
+  return createPortal(
     <div className="modal-overlay" onClick={onClose}>
       <div className="modal-content" onClick={(e) => e.stopPropagation()}>
         <button className="modal-close" onClick={onClose} aria-label="Close trailer">
@@ -39,7 +40,8 @@ const TrailerModal = ({ trailerKey, onClose }) => {
           ></iframe>
         </div>
       </div>
-    </div>
+    </div>,
+    document.body
   );
 };
 

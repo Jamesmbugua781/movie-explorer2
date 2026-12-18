@@ -1,7 +1,7 @@
 import { useEffect, useState, useContext } from 'react';
 import { useParams } from 'react-router-dom';
 import { Heart, Bookmark, Play, Star } from 'lucide-react';
-import { getMovieDetails } from '../services/api';
+import { findYouTubeTrailer, getMovieDetails } from '../services/api';
 import { AppContext } from '../context/AppContext';
 import MovieSection from '../components/MovieSection';
 import TrailerModal from '../components/TrailerModal';
@@ -31,7 +31,7 @@ const MovieDetails = () => {
   const isFavorite = favorites.some(m => m.id === movie.id);
   const isInWatchlist = watchlist.some(m => m.id === movie.id);
 
-  const trailer = movie.videos?.results?.find(v => v.type === 'Trailer' && v.site === 'YouTube');
+  const trailer = findYouTubeTrailer(movie);
   const cast = movie.credits?.cast?.slice(0, 8) || [];
   const similar = movie.similar?.results?.slice(0, 10) || [];
 

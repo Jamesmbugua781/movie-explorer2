@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { getTrending, getPopular, getTopRated, getUpcoming, getMovieDetails } from '../services/api';
+import { getTrending, getPopular, getTopRated, getUpcoming, getMovieDetails, findYouTubeTrailer } from '../services/api';
 import MovieSection from '../components/MovieSection';
 import TrailerModal from '../components/TrailerModal';
 import { Film, Play, Info } from 'lucide-react';
@@ -39,16 +39,20 @@ const Home = () => {
     setIsFetchingTrailer(true);
     try {
       const details = await getMovieDetails(movieId);
-      const trailer = details?.videos?.results?.find(
-        (v) => v.type === 'Trailer' && v.site === 'YouTube'
-      );
+      if (!details) {
+        alert('Could not load this trailer. Please try again.');
+        return;
+      }
+
+      const trailer = findYouTubeTrailer(details);
       if (trailer) {
         setActiveTrailerKey(trailer.key);
       } else {
-        alert('Sorry, no trailer is available for this movie.');
+        alert('Sorry, no YouTube trailer is available for this movie.');
       }
     } catch (err) {
       console.error('Error fetching trailer:', err);
+      alert('Could not load this trailer. Please try again.');
     } finally {
       setIsFetchingTrailer(false);
     }
